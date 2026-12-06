@@ -27,7 +27,7 @@ This is a one-page site built on the [Massively](https://html5up.net/massively) 
 
 ## Project detail pages
 
-Each project card links to its own page (plain HTML, no build step). Styling is in `assets/css/detail.css`.
+Each project card links to its own page (plain HTML, no build step). Styling is in `assets/css/detail.css`. Each detail page also has a **Download case study (PDF)** button that opens a case-study document in `files/case-studies/`.
 
 | Page | Source of content |
 | --- | --- |
