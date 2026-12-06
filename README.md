@@ -24,6 +24,21 @@ This is a one-page site built on the [Massively](https://html5up.net/massively) 
   - ZediMart — Customer Intelligence & Executive Decision Support
 - Contact: Saskatoon, SK; phone `(306) 880-4596`; email `charleslulupobosky@gmail.com`; LinkedIn `linkedin.com/in/charles-lulu-pokubo`
 
+
+## Project detail pages
+
+Each project card links to its own page (plain HTML, no build step). Styling is in `assets/css/detail.css`.
+
+| Page | Source of content |
+| --- | --- |
+| `sql-sales.html` | Charles's own project; placeholders marked `EDIT ME` |
+| `bike-gear-solutions-dashboard.html` | Charles's own project; "View full report" opens the OneDrive link; placeholders marked `EDIT ME` |
+| `adventureworks-power-bi-dashboard.html` | Charles's own project; "View full report" opens the Adobe link; placeholders marked `EDIT ME` |
+| `coffeeco.html`, `aurora-bank.html`, `intellimed.html` | CV first, with fuller project-level facts added; marked `Verify with Charles` |
+| `novamart.html`, `ecogrow.html`, `synergy-enterprises.html`, `zedimart.html` | Project-level facts; marked `Verify with Charles: confirm role and figures` |
+
+Search the HTML for `EDIT ME` and `Verify with Charles` to find every spot that needs his input. Each page ends with an Artefacts section where links to his own files can go.
+
 ## What you may still want to add
 
 Search `index.html` for `EDIT ME` and `Verify with Charles`.

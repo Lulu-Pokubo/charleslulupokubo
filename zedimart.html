@@ -1,0 +1,224 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>ZediMart | Charles Lulu-Pokubo</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="ZediMart customer intelligence and executive decision support: an applied business intelligence case study using PostgreSQL, contributed to by Charles Lulu-Pokubo." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/custom.css" />
+		<link rel="stylesheet" href="assets/css/detail.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo">Charles Lulu-Pokubo</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li><a href="index.html">&larr; PORTFOLIO</a></li>
+							<li><a href="files/Charles-Lulu-Pokubo-CV.pdf" target="_blank" rel="noopener">CV</a></li>
+						</ul>
+						<ul class="icons">
+							<li><a href="https://www.linkedin.com/in/charles-lulu-pokubo" class="icon brands alt fa-linkedin" target="_blank" rel="noopener"><span class="label">LinkedIn</span></a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Verify with Charles: confirm role and figures -->
+						<section class="post case-study">
+							<p class="case-back"><a href="index.html#projects">&larr; Back to portfolio</a></p>
+							<header class="major">
+								
+								<h1>ZediMart<span class="sub">Customer Intelligence &amp; Executive Decision Support</span></h1>
+								<p>An applied business intelligence case study that tested fragmented customer, order, and inventory data before it reached executive reporting.</p>
+							</header>
+							<div class="image main"><img src="images/zedimart-cover-placeholder.jpg" alt="ZediMart project cover placeholder" /></div>
+							<dl class="case-meta" style="margin-bottom:2rem;">
+							<div><span class="label-s">Type</span>Applied business intelligence case study</div>
+							<div><span class="label-s">Domain</span>Retail and distribution, Nigeria</div>
+							<div><span class="label-s">Methods</span>Evidence validation, risk prioritization, executive reporting</div>
+							<div><span class="label-s">Tool</span>PostgreSQL 16</div>
+							</dl>
+
+						<div class="stat-grid">
+							<div class="stat"><span class="value">500</span><span class="label-s">Customer records validated, no duplicates</span></div>
+							<div class="stat"><span class="value">41.3%</span><span class="label-s">Orders dated after the analysis date</span></div>
+							<div class="stat"><span class="value">0</span><span class="label-s">Overlapping days between Sales and Orders</span></div>
+							<div class="stat"><span class="value">37%</span><span class="label-s">Of order revenue from the high-value segment</span></div>
+							<div class="stat"><span class="value">154</span><span class="label-s">Store-product combinations below reorder level</span></div>
+						</div>
+						<p class="placeholder-note" style="font-size:0.8rem;color:#717981;text-align:left;">Every figure traces to a query run against the case-study dataset in PostgreSQL.</p>
+
+							<nav class="toc" aria-label="On this page">
+								<h4>On this page</h4>
+								<ol>
+								<li><a href="#overview">Project overview</a></li>
+								<li><a href="#sql">SQL insight library</a></li>
+								<li><a href="#register">Risk and opportunity register</a></li>
+								<li><a href="#matrix">Prioritization matrix</a></li>
+								<li><a href="#recommendations">Business recommendations</a></li>
+								<li><a href="#roadmap">Implementation roadmap</a></li>
+								<li><a href="#audit">Validation and audit log</a></li>
+								<li><a href="#conclusion">Executive conclusion</a></li>
+								</ol>
+							</nav>
+
+<section class="case-section" id="overview">
+<h3><span class="num">01</span>Project overview</h3>
+<p>ZediMart is a fast-growing retail and distribution business with ten stores across five Nigerian cities: Lagos, Port Harcourt, Abuja, Ibadan, and Kano. Leadership wanted a trustworthy, consolidated view of customer behaviour, order validity, and inventory health, but the data sat in six disconnected tables with no confirmed relationship between them.</p>
+<p>The team answered four stakeholder questions: build a unified customer list for Marketing, validate order and payment data for Finance, reconcile inventory with the product catalogue for Operations, and produce a clean executive revenue report. Each answer was tested against the evidence before it was reported.</p>
+<div class="callout"><p>Working rule: no number goes to leadership until it has been checked against the data behind it.</p></div>
+</section>
+<section class="case-section" id="sql">
+<h3><span class="num">02</span>SQL insight library</h3>
+<p>Twelve queries were run against a live PostgreSQL 16 database loaded with the case-study data, organised into four parts, one for each stakeholder question.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Part</th><th>What was checked</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>1. Customer data</td><td>500 customer records for duplicate IDs, emails, phone numbers, and missing fields</td><td>Zero duplicates and zero missing fields</td></tr>
+<tr><td>2. Revenue</td><td>1,000 orders against valid customers, plus payment methods and value brackets</td><td>No orphaned orders. POS 351, transfer 330, cash 319. Low 477, medium 307, high 216</td></tr>
+<tr><td>3. Inventory</td><td>Whether discontinued products can be identified, and stock against reorder levels</td><td>No field confirms discontinued status. 154 of 1,000 store-product combinations are below reorder level, six at zero stock</td></tr>
+<tr><td>4. Executive reporting</td><td>Orders versus the dataset average, and the revenue-period risk inside the reporting layer</td><td>523 of 1,000 orders are above average</td></tr>
+</tbody>
+</table></div>
+<div class="callout"><p>Headline finding: the Sales table (November 2024 to April 2025, NGN 7,447,707) and the Orders table (NGN 10,447,947) share zero overlapping days. Simply adding them into NGN 17,895,654 would misrepresent two periods that never overlapped.</p></div>
+</section>
+<section class="case-section" id="register">
+<h3><span class="num">03</span>Risk and opportunity register</h3>
+<p>Five opportunities and seven risks were logged, each traced to the query it came from.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Opportunity</th><th>Evidence</th><th>Priority</th></tr></thead>
+<tbody>
+<tr><td>Report Sales and Orders separately to restore confidence in revenue figures</td><td>Zero overlapping days</td><td>High</td></tr>
+<tr><td>Build a tiered engagement strategy for the high-value order segment</td><td>216 orders (21.6%) produce 37.0% of revenue</td><td>High</td></tr>
+<tr><td>Prioritise restocking at the five highest-breach stores</td><td>One Kano branch carries 21 breaches, the most of any store</td><td>Medium</td></tr>
+<tr><td>Use the customer list as a reliable marketing base</td><td>500 of 500 records complete and unique</td><td>Medium</td></tr>
+<tr><td>Add a product lifecycle status field</td><td>No field separates active from discontinued products</td><td>Medium</td></tr>
+</tbody>
+</table></div>
+<div class="table-scroll"><table>
+<thead><tr><th>Risk</th><th>Impact</th><th>Level</th></tr></thead>
+<tbody>
+<tr><td>Revenue figures treat two disconnected periods as one stream</td><td>Any dashboard that sums them misleads leadership</td><td>Critical</td></tr>
+<tr><td>41.3% of orders are dated after the analysis date</td><td>Current order volume cannot be trusted until explained</td><td>Critical</td></tr>
+<tr><td>Six zero-stock and 154 below-reorder combinations</td><td>Lost sales and unhappy customers</td><td>High</td></tr>
+<tr><td>Data model cannot confirm discontinued products</td><td>Cannot tell no problem from no visibility</td><td>Medium</td></tr>
+<tr><td>Data model cannot confirm unpaid orders</td><td>Finance may lack visibility of incomplete transactions</td><td>Medium</td></tr>
+<tr><td>Customer personal data fields undocumented</td><td>Governance and access-control gap</td><td>Low to medium</td></tr>
+<tr><td>Source files supplied without header rows</td><td>Silent data loss risk during onboarding</td><td>Low</td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="case-section" id="matrix">
+<h3><span class="num">04</span>Prioritization matrix</h3>
+<p>Register entries were plotted by impact and effort.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Group</th><th>Actions</th></tr></thead>
+<tbody>
+<tr><td>Quick wins</td><td>Separate Sales and Orders reporting, restock the six zero-stock items, launch high-value customer engagement</td></tr>
+<tr><td>Major projects</td><td>Investigate future-dated orders, review restocking cadence, add a product status field</td></tr>
+<tr><td>Supporting actions</td><td>Update the data dictionary, document the header-row convention, formalise the customer list handoff</td></tr>
+<tr><td>Monitor</td><td>Confirm whether an unpaid order status exists upstream</td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="case-section" id="recommendations">
+<h3><span class="num">05</span>Business recommendations</h3>
+<p>Seven recommendations, each derived from evidence confirmed during the analysis.</p>
+<div class="card-grid">
+	<div class="card"><h4>1. Make the customer list the single source of truth</h4><p>The brief assumed cleaning was needed, but zero duplication means every department can already use one shared list.</p></div>
+	<div class="card"><h4>2. Report Sales and Orders as separate figures</h4><p>Keep them apart until the relationship is confirmed with the source systems.</p></div>
+	<div class="card"><h4>3. Escalate the future-dated orders</h4><p>413 of 1,000 orders (41.3%) carry a later date than the analysis date. Raise it with the source system owner first.</p></div>
+	<div class="card"><h4>4. Restock now, then review cadence</h4><p>Fix the six zero-stock items at once. The wider pattern across five stores is a process issue.</p></div>
+	<div class="card"><h4>5. Add a product lifecycle status field</h4><p>A genuine data model gap that further querying cannot close.</p></div>
+	<div class="card"><h4>6. Build a tiered strategy for high-value orders</h4><p>216 orders (21.6% of volume) produce 37.0% of revenue, worth protecting deliberately.</p></div>
+	<div class="card"><h4>7. Confirm whether an unpaid status exists upstream</h4><p>Every order shows a completed payment method, which is unusual for a retailer this size.</p></div>
+</div>
+</section>
+<section class="case-section" id="roadmap">
+<h3><span class="num">06</span>Implementation roadmap</h3>
+<div class="table-scroll"><table>
+<thead><tr><th>Phase</th><th>Timing</th><th>Focus</th></tr></thead>
+<tbody>
+<tr><td>1. Immediate fixes</td><td>Week 1</td><td>Restock zero-stock items, separate Sales and Orders reporting, hand the high-value segment to Marketing, update documentation</td></tr>
+<tr><td>2. Investigation and escalation</td><td>Weeks 2 to 6</td><td>Escalate future-dated orders, confirm unpaid status with the payment system, gather data for the restocking review</td></tr>
+<tr><td>3. Structural change</td><td>Months 2 to 4</td><td>Add the product status field, change restocking based on findings, resolve the Sales and Orders relationship permanently</td></tr>
+<tr><td>4. Validation and monitoring</td><td>Month 3 onward</td><td>Quarterly customer audits, track the high-value segment, monitor reorder breaches monthly, re-check that no combined revenue figure returns</td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="case-section" id="audit">
+<h3><span class="num">07</span>Validation and audit log</h3>
+<p>Every figure was tested against the loaded database rather than assumed from the brief. Row counts matched between source and loaded tables for stores (10), products (100), inventory (1,000), sales (3,000), customers (500), and orders (1,000).</p>
+<p>Two issues were caught and fixed during the build, before any reader saw them: an inconsistent value-bracket definition between an exploratory pass and the final library, and a stray formatting character in an early draft of the matrix. The validation confirms the numbers match the supplied dataset, not that the dataset mirrors a live operation.</p>
+</section>
+<section class="case-section" id="conclusion">
+<h3><span class="num">08</span>Executive conclusion</h3>
+<p>Several assumptions in the brief did not survive contact with the data. The customer base did not need the cleaning it was assumed to need, and whether products were discontinued or orders unpaid could not be confirmed, because the data model was never built to say. That is the analysis doing its job: challenging each assumption and reporting what the data can and cannot show.</p>
+<p>As a result, leadership has a reporting structure that will not blend two disconnected periods into one figure, five stores know where restocking gaps are concentrated, a NGN 3.86M revenue segment now has a name and a strategy, and two data model gaps are documented decisions rather than blind spots.</p>
+<p>Deliverables: a verified SQL query library, an executive risk and opportunity register, a prioritization matrix, evidence-led recommendations, a dependency-sequenced roadmap, and a validation log. Skills: SQL, PostgreSQL, data validation, business intelligence, risk assessment, executive reporting, stakeholder translation, data governance.</p>
+</section>
+
+							<div class="case-actions"><a href="index.html#projects" class="button">Back to portfolio</a></div>
+							<p class="case-back" style="margin-top:3rem;text-align:center;"><a href="index.html#projects">&larr; Back to all projects</a></p>
+						</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<section class="split contact">
+							<section class="alt">
+								<h3>Address</h3>
+								<p>Saskatoon, SK</p>
+							</section>
+							<section>
+								<h3>Phone</h3>
+								<p><a href="tel:+13068804596">(306) 880-4596</a></p>
+							</section>
+							<section>
+								<h3>Email</h3>
+								<p><a href="mailto:charleslulupobosky@gmail.com">charleslulupobosky@gmail.com</a></p>
+							</section>
+							<section>
+								<h3>Social</h3>
+								<ul class="icons alt">
+									<li><a href="https://www.linkedin.com/in/charles-lulu-pokubo" class="icon brands alt fa-linkedin" target="_blank" rel="noopener"><span class="label">LinkedIn</span></a></li>
+								</ul>
+							</section>
+						</section>
+					</footer>
+
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li>&copy; Charles Lulu-Pokubo</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
