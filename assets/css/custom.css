@@ -1,0 +1,49 @@
+/*
+	Small layout tweaks for Charles Lulu-Pokubo's portfolio.
+	Main look and typography still come from Massively by HTML5 UP.
+*/
+
+/* Keep the hero name in normal case, matching the intended intro line. */
+#intro h1 {
+	text-transform: none;
+}
+
+/* Profile photo sits beside the about copy; stay circular on all sizes. */
+.profile-photo {
+	border-radius: 50%;
+	width: 200px;
+	height: 200px;
+	object-fit: cover;
+}
+
+@media screen and (max-width: 736px) {
+	.post.featured .image.left {
+		display: block;
+		float: none;
+		margin: 0 auto 1.5rem auto;
+		text-align: center;
+	}
+
+	.profile-photo {
+		width: 160px;
+		height: 160px;
+	}
+}
+
+/* Make editable placeholder tokens obvious without looking broken. */
+.edit-placeholder {
+	color: #717981;
+	font-style: italic;
+}
+
+strong.edit-placeholder {
+	font-weight: 700;
+}
+
+/* Disabled "Details coming soon" actions should not look clickable. */
+.button.disabled,
+span.button.disabled {
+	cursor: default;
+	pointer-events: none;
+	opacity: 0.65;
+}
