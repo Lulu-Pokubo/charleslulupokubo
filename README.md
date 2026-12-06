@@ -43,9 +43,9 @@ Search the HTML for `EDIT ME` and `Verify with Charles` to find every spot that 
 
 Search `index.html` for `EDIT ME` and `Verify with Charles`.
 
-1. **SQL Sales** — add a fuller description, tools/methods, results, a dashboard screenshot if available, and a project link. `images/car1.webp` through `images/car6.webp` came with the original site.
-2. **Bike Gear Solutions** and **AdventureWorks** — add tools/methods and results from the actual work when you have them. AdventureWorks uses `images/Power Bi pic.png` as the cover; `images/adworks.webp` is still in `images/` if you prefer it.
-3. **Shared case-study cards** — confirm role and figures, then swap placeholder covers and add write-up links when you have them.
+1. **SQL Sales** — add a fuller description, tools/methods, results, a dashboard screenshot from the analysis when available, and a project link.
+2. **Bike Gear Solutions** and **AdventureWorks** — add tools/methods and results from the actual work when you have them. AdventureWorks can also take dashboard screenshots from the report in the Project visuals section.
+3. **Shared case-study cards** — confirm role and figures, then add write-up links when you have them. Project covers now use subject-matched photos (see `images/CREDITS.md`).
 4. **GitHub** — icon markup is commented out in the nav and footer. Uncomment and add a URL if you want it shown.
 
 ## Local preview
