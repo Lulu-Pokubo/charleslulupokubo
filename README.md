@@ -6,7 +6,7 @@ This is a one-page site built on the [Massively](https://html5up.net/massively) 
 
 ## What's on the site
 
-- Hero, about section (from the CV), project cards, and a contact footer
+- Hero, about section, project cards, and a contact footer
 - Photo: `images/charles-profile.jpg`
 - CV: `files/Charles-Lulu-Pokubo-CV.pdf`
 - Charles's own projects:
